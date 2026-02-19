@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Vava sua BALEIA 🐳</title>
+
+<style>
+body {
+    text-align: center;
+    font-family: Arial;
+    margin-top: 100px;
+    overflow: hidden;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#nao {
+    position: absolute;
+}
+
+@keyframes cair {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Você é uma baleia? 🧐</h1>
+
+<button onclick="sim()">Sim</button>
+<button id="nao" onmouseover="foge()">Não</button>
+
+<script>
+function sim() {
+    document.body.innerHTML = `
+        <h1 style="font-size:50px;">Se mata 🐳🌊🔥</h1>
+        <p style="font-size:25px;">Gorda</p>
+    `;
+
+    setInterval(() => {
+        let whale = document.createElement("div");
+        whale.innerHTML = "🐳";
+        whale.style.position = "absolute";
+        whale.style.left = Math.random() * window.innerWidth + "px";
+        whale.style.top = "0px";
+        whale.style.fontSize = (Math.random() * 40 + 20) + "px";
+        whale.style.animation = "cair 4s linear forwards";
+
+        document.body.appendChild(whale);
+
+        setTimeout(() => {
+            whale.remove();
+        }, 4000);
+
+    }, 120);
+}
+
+function foge() {
+    let largura = window.innerWidth - 100;
+    let altura = window.innerHeight - 100;
+
+    let x = Math.random() * largura;
+    let y = Math.random() * altura;
+
+    document.getElementById("nao").style.left = x + "px";
+    document.getElementById("nao").style.top = y + "px";
+}
+</script>
+
+</body>
+</html>
